@@ -228,6 +228,14 @@
     margin-bottom:1px;
   }
 
+  /* ============ HERO BACKGROUND VIDEO ============ */
+  .hero-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:.62; pointer-events:none;}
+  .hero-shade{position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(11,11,18,.50) 0%, rgba(11,11,18,.72) 45%, rgba(11,11,18,.86) 100%),
+               linear-gradient(180deg, rgba(11,11,18,.55) 0%, transparent 22%, transparent 70%, #0b0b12 100%);}
+  @media(max-width:899px){ .hero-video{opacity:.38;} }
+  @media(prefers-reduced-motion:reduce){ .hero-video{display:none;} }
+
   /* ============ HERO FIGURE (transparent cutout, left, full height) ============ */
   .hero-art{position:relative; z-index:1; order:2; height:min(78vh,640px); max-width:1120px; margin:0 auto; width:100%; padding:0 clamp(20px,5vw,56px);}
   .hero-art::before{content:""; position:absolute; bottom:6%; left:50%; width:min(86vw,520px); aspect-ratio:1; transform:translateX(-50%); border-radius:50%;
@@ -653,6 +661,10 @@
 </header>
 
 <section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
   <div class="hero-mesh"></div>
 
   <div class="hero-art" aria-hidden="false">
